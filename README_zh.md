@@ -12,6 +12,8 @@
 - 按类型/分类展示导航项目
 - 使用 Tailwind CSS 实现响应式设计
 - 支持深色模式
+- 按标题、描述、分类或域名搜索，按 Esc 或点击清空即可恢复全部结果
+- 点击卡片或用键盘聚焦后按回车即可打开网站，地址无效的卡片保留内容并提示链接不可用
 
 ## 安装
 
@@ -40,6 +42,12 @@ NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 将 `your_notion_page_id` 替换为你的 Notion 页面 ID（URL 中 `notion.so/` 后面、`?` 前面的部分）。
 
 将 `G-XXXXXXXXXX` 替换为你的 Google Analytics 跟踪 ID，或者留空/删除以禁用 Google Analytics。
+
+## 页面缓存和图标
+
+每个服务实例按页面 ID 缓存公开页面，默认保留 60 秒。编辑或撤下的内容可能需要等待这段时间才会更新。运行时设置 `NOTION_CACHE_TTL_SECONDS=0` 可关闭跨请求缓存，也可以设置其他正整数秒数。配置了 `NOTION_TOKEN` 的页面跳过共享缓存。读取失败后，下次请求会重新尝试。
+
+服务端只请求公网域名的 `https://<域名>/favicon.ico`，不转发访客请求头，不跟随跳转。图标缺失、格式不符、超过 128 KiB 或耗时超过 3 秒时，改用本地生成的首字母图标。仅提供自定义图标路径的网站也会显示首字母。正常图标缓存一天，首字母图标缓存一分钟。
 
 ## Google Analytics 配置
 
@@ -113,4 +121,13 @@ docker run -d -p 3000:3000 \
 
 `NOTION_PAGE_ID` 在服务启动时读取，无需在构建镜像时提供。升级现有部署时，请重新构建并重启服务：`docker compose up -d --build`。Vercel 部署请将 Node.js 版本设置为 22.x 或更高，然后重新部署。
 
-运行 Notion 数据解析回归测试：`pnpm --filter @m-nav/web test`。
+## 本地检查
+
+测试使用模拟数据，测试和构建均无需 Notion 凭据。
+
+```bash
+pnpm --filter @m-nav/web test
+pnpm --filter @m-nav/web typecheck
+pnpm lint
+pnpm --filter @m-nav/web build
+```

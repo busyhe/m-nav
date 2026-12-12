@@ -1,11 +1,3 @@
-import { Geist, Geist_Mono } from 'next/font/google'
-
-export const fontSans = Geist({
-  subsets: ['latin'],
-  variable: '--font-sans'
-})
-
-export const fontMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono'
-})
+// Package the same typefaces locally so builds don't have to contact Google Fonts.
+export { GeistSans as fontSans } from 'geist/font/sans';
+export { GeistMono as fontMono } from 'geist/font/mono';

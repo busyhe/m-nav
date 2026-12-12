@@ -12,7 +12,7 @@ export const GridSkeleton = () => {
   const descriptionWidths = ['w-2/3', 'w-3/4', 'w-4/5', 'w-full'];
 
   return (
-    <div className='animate-pulse'>
+    <div role='status' aria-label='正在加载导航' className='motion-safe:animate-pulse'>
       <Skeleton className='h-7 w-24 mb-4' />
       <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
         {Array.from({ length: 8 }).map((_, index) => (
@@ -25,7 +25,7 @@ export const GridSkeleton = () => {
                     className={`h-5 ${titleWidths[index % titleWidths.length]}`}
                   />
                 </div>
-                <Skeleton className='h-8 w-8 rounded-md' />
+                <Skeleton className='h-4 w-4 rounded-sm' />
               </CardTitle>
               <CardDescription>
                 <div className='space-y-2'>

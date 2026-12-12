@@ -33,6 +33,7 @@
   "globalEnv": [
     "NOTION_TOKEN",
     "NOTION_PAGE_ID",
+    "NOTION_CACHE_TTL_SECONDS",
     "NEXT_PUBLIC_GA_ID"
   ]
 }

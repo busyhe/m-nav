@@ -12,10 +12,10 @@ export function MainNav({ title }: { title?: string }) {
   const displayTitle = title || contextTitle;
 
   return (
-    <div className='flex'>
-      <Link href='/' className='mr-4 flex items-center gap-2 lg:mr-6'>
-        <Logo className='size-6 rounded-sm' />
-        <span className='font-bold'>
+    <div className='flex min-w-0 max-w-full sm:max-w-[45%]'>
+      <Link href='/' className='flex min-w-0 items-center gap-2'>
+        <Logo className='size-6 shrink-0 rounded-sm' />
+        <span className='truncate font-bold'>
           {displayTitle || <Skeleton className="h-6 w-24" />}
         </span>
       </Link>

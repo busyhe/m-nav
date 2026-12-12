@@ -11,10 +11,10 @@ export function SiteHeader({ title }: { title?: string }) {
   return (
     <header className='border-grid sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60'>
       <div className='container-wrapper'>
-        <div className='container flex h-14 items-center gap-2 md:gap-4'>
+        <div className='container flex min-h-14 flex-wrap items-center gap-2 py-2 md:gap-4'>
           <MainNav title={title} />
-          <div className='ml-auto flex items-center gap-2 flex-1 justify-end'>
-            <nav className='flex items-center gap-0.5'>
+          <div className='ml-auto flex min-w-0 flex-[1_0_100%] justify-end sm:flex-[1_0_16rem]'>
+            <nav className='flex w-full items-center gap-1 sm:max-w-sm'>
               <Search />
               <Button
                 asChild

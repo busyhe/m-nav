@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode } from 'react';
 import { siteConfig } from '@/config/site';
 
 interface SiteTitleContextType {
@@ -15,11 +15,6 @@ const SiteTitleContext = createContext<SiteTitleContextType>({
 
 export function SiteTitleProvider({ children }: { children: ReactNode }) {
   const [title, setTitle] = useState(siteConfig.name);
-
-  // 更新浏览器标题
-  useEffect(() => {
-    document.title = title;
-  }, [title]);
 
   return (
     <SiteTitleContext.Provider value={{ title, setTitle }}>

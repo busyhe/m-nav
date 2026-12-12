@@ -2,6 +2,7 @@
   "extends": "@m-nav/typescript-config/nextjs.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "allowImportingTsExtensions": true,
     "paths": {
       "@/*": ["./*"],
       "@m-nav/ui/*": ["../../packages/ui/src/*"]
