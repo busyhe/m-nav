@@ -12,6 +12,8 @@ A navigation site that displays content from a Notion database, built with Next.
 - Displays navigation items organized by type/category
 - Responsive design with Tailwind CSS
 - Dark mode support
+- Search by title, description, category or domain. Press Escape or use the clear button to reset.
+- Open a card with a click, tap or Enter. Invalid links stay visible without a navigation action.
 
 ## Setup
 
@@ -40,6 +42,12 @@ NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 Replace `your_notion_page_id` with your Notion page ID (the part of the URL after `notion.so/` and before any `?` character).
 
 Replace `G-XXXXXXXXXX` with your Google Analytics Measurement ID, or remove/leave empty to disable Google Analytics.
+
+## Page caching and icons
+
+Public pages are cached by page ID in each server process for 60 seconds. Recent edits and removals can take that long to appear. Set `NOTION_CACHE_TTL_SECONDS=0` at runtime to disable shared caching, or supply a positive number of seconds. Requests using `NOTION_TOKEN` skip the shared page cache. A failed read is retried on the next request.
+
+The server requests only `https://<hostname>/favicon.ico` from public hosts. It sends no visitor headers and follows no redirects. A missing, invalid, oversized (over 128 KiB) or slow (over 3 seconds) icon falls back to a local initial. Icons at custom paths also use the fallback if the standard path is missing. Successful images are cached for one day and placeholders for one minute.
 
 ## Google Analytics Configuration
 
@@ -113,4 +121,13 @@ The application will be available at `http://localhost:3000`.
 
 `NOTION_PAGE_ID` is read at runtime and is not required when building the Docker image. To upgrade an existing Compose deployment, run `docker compose up -d --build`. On Vercel, select Node.js 22.x or later and redeploy.
 
-Run the Notion parsing regression tests with `pnpm --filter @m-nav/web test`.
+## Local checks
+
+No Notion credentials are needed to run the fixture tests or build the app.
+
+```bash
+pnpm --filter @m-nav/web test
+pnpm --filter @m-nav/web typecheck
+pnpm lint
+pnpm --filter @m-nav/web build
+```

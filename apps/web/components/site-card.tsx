@@ -1,67 +1,84 @@
+import { memo, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { ArrowUpRightIcon } from 'lucide-react';
 import {
   Card,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  CardContent,
   CardHeader,
   CardTitle,
   CardDescription,
 } from '@m-nav/ui/components/card';
-import { Button } from '@m-nav/ui/components/button';
-import { ArrowUpRightIcon } from 'lucide-react';
 
-export function SiteCard({
+function SiteIcon({ host, title }: { host: string; title: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!host || failed) {
+    return (
+      <span
+        aria-hidden
+        className='grid size-5 shrink-0 place-items-center rounded-sm bg-muted text-xs'
+      >
+        {Array.from(title)[0]?.toUpperCase()}
+      </span>
+    );
+  }
+  return (
+    <Image
+      src={`/favicon/${encodeURIComponent(host)}`}
+      alt=''
+      width={20}
+      height={20}
+      className='size-5 shrink-0 rounded-sm object-contain'
+      unoptimized
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export const SiteCard = memo(function SiteCard({
   title,
   description,
+  host,
   href,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  category,
 }: {
   title: string;
   description: string;
-  href: string;
-  category: string;
+  host: string;
+  href: string | null;
 }) {
-  return (
-    <Card className='group hover:shadow-md transition-shadow rounded-sm shadow-none'>
-      <CardHeader>
-        <CardTitle className='flex items-center flex-row justify-between'>
-          <div className='flex items-center flex-row gap-2'>
-            <Image
-              src={`/favicon/${(() => {
-                try {
-                  return new URL(href || '').hostname;
-                } catch {
-                  return 'default';
-                }
-              })()}`}
-              alt={title}
-              width={20}
-              height={20}
-              className='object-cover overflow-hidden shrink-0'
-              unoptimized
+  const card = (
+    <Card className='h-full min-w-0 rounded-sm shadow-none transition-shadow group-hover:shadow-md'>
+      <CardHeader className='[overflow-wrap:anywhere]'>
+        <CardTitle className='flex min-h-8 items-center gap-2'>
+          <SiteIcon key={host} host={host} title={title} />
+          <span title={title} className='min-w-0 line-clamp-2 leading-snug'>
+            {title}
+          </span>
+          {href && (
+            <ArrowUpRightIcon
+              aria-hidden
+              className='ml-auto size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground group-focus-visible:text-foreground'
             />
-            <span>{title}</span>
-          </div>
-
-          <Link
-            href={href}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='block'
-          >
-            <Button
-              variant='ghost'
-              size='icon'
-              className='opacity-0 group-hover:opacity-100 transition-opacity max-sm:opacity-100 max-sm:bg-accent'
-            >
-              <ArrowUpRightIcon className='w-4 h-4' />
-            </Button>
-          </Link>
+          )}
         </CardTitle>
-        <CardDescription>{description}</CardDescription>
+        {description && (
+          <CardDescription title={description} className='line-clamp-3'>
+            {description}
+          </CardDescription>
+        )}
+        {!href && <CardDescription>链接不可用</CardDescription>}
       </CardHeader>
     </Card>
   );
-}
+
+  if (!href) return card;
+  return (
+    <a
+      href={href}
+      target='_blank'
+      rel='noopener noreferrer'
+      className='group block min-w-0 rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring'
+    >
+      {card}
+      <span className='sr-only'>在新标签页打开</span>
+    </a>
+  );
+});

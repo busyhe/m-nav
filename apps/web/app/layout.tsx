@@ -54,6 +54,7 @@ function createMetadata(title: string, description: string): Metadata {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
+  if (!process.env.NOTION_PAGE_ID) return createMetadata(siteConfig.name, siteConfig.description)
   try {
     const siteData = await getPageData()
     const dynamicTitle = siteData.title || siteConfig.name
@@ -77,8 +78,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased `}>
+    <html lang="zh-CN" suppressHydrationWarning className={`${fontSans.variable} ${fontMono.variable}`}>
+      <body className="font-sans antialiased">
         <Providers>{children}</Providers>
         <Analytics />
       </body>

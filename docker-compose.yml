@@ -10,6 +10,7 @@ services:
     environment:
       - NODE_ENV=production
       - NOTION_PAGE_ID=${NOTION_PAGE_ID}
+      - NOTION_CACHE_TTL_SECONDS=${NOTION_CACHE_TTL_SECONDS:-60}
       - NEXT_PUBLIC_GA_ID=${NEXT_PUBLIC_GA_ID}
     restart: unless-stopped
     healthcheck:
